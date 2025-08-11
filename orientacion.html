@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de Orientación - Izquierda y Derecha</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👈</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.2/css/open-dyslexic.min.css">
+  <link rel="stylesheet" href="orientacion-style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <h1 class="titulo">👈 🎯 👉 Aprende Izquierda y Derecha</h1>
+      <button id="ayuda" class="btn-ayuda" aria-label="Ayuda">
+        <span>❓</span>
+        <span>Ayuda</span>
+      </button>
+    </header>
+
+    <div id="controles">
+      <label for="personaje"><strong>Personaje:</strong></label>
+      <select id="personaje">
+        <option value="kawaii">🌸 Kawaii (Actual)</option>
+        <option value="goku">🐉 Goku</option>
+        <option value="pikachu">⚡ Pikachu</option>
+        <option value="custom">📷 Personalizado</option>
+      </select>
+
+      <label for="nivel"><strong>Dificultad:</strong></label>
+      <select id="nivel">
+        <option value="1">Fácil (con colores)</option>
+        <option value="2">Medio (menos colores)</option>
+        <option value="3">Difícil (solo voz)</option>
+      </select>
+
+      <button id="comenzar">🎮 Comenzar Juego</button>
+      <button id="tutorial" class="btn-tutorial">📚 Ver Tutorial</button>
+    </div>
+
+    <!-- Panel para subir imagen personalizada -->
+    <div id="custom-character" class="custom-panel" style="display: none;">
+      <h3>📷 Personalizar Personaje</h3>
+      <p>Sube una imagen de referencia para crear tu personaje personalizado:</p>
+      <input type="file" id="character-upload" accept="image/*">
+      <div id="upload-preview"></div>
+      <button id="apply-custom" style="display: none;">✨ Aplicar Personaje</button>
+    </div>
+
+    <div id="info-juego">
+      <div class="puntaje">
+        <span>Puntaje: <span id="puntos">0</span></span>
+        <span>Ronda: <span id="ronda">0</span></span>
+      </div>
+    </div>
+
+    <main id="juego"></main>
+
+    <div id="instruccion" class="instruccion-texto"></div>
+
+    <footer>
+      <p>
+        🎯 <strong>Objetivo:</strong> Ayuda a los niños a aprender la diferencia entre izquierda y derecha.<br>
+        🔴 <strong>Rojo = Derecha</strong> | 🔵 <strong>Azul = Izquierda</strong><br>
+        Haz clic en la mano correcta del personaje cuando escuches la instrucción.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal de ayuda -->
+  <div id="modal-ayuda" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2>🎯 Cómo Jugar</h2>
+      <div class="ayuda-contenido">
+        <h3>📋 Instrucciones:</h3>
+        <ul>
+          <li><strong>🎧 Escucha</strong> la instrucción de voz</li>
+          <li><strong>👀 Mira</strong> el texto con color en pantalla</li>
+          <li><strong>👆 Haz clic</strong> en la mano correcta del personaje</li>
+        </ul>
+        
+        <h3>🎨 Código de Colores:</h3>
+        <div class="codigo-colores">
+          <div class="color-ejemplo derecha">🔴 ROJO = DERECHA</div>
+          <div class="color-ejemplo izquierda">🔵 AZUL = IZQUIERDA</div>
+        </div>
+        
+        <h3>📊 Niveles de Dificultad:</h3>
+        <ul>
+          <li><strong>Fácil:</strong> Pulseras de colores + texto + voz</li>
+          <li><strong>Medio:</strong> Menos ayudas visuales</li>
+          <li><strong>Difícil:</strong> Solo voz e instrucciones</li>
+        </ul>
+        
+        <h3>🏆 Consejos:</h3>
+        <ul>
+          <li>El personaje puede estar de frente, de espalda o de perfil</li>
+          <li>Siempre busca las pulseras de colores</li>
+          <li>Escucha atentamente las instrucciones</li>
+          <li>¡No te preocupes por los errores, son parte del aprendizaje!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de tutorial -->
+  <div id="modal-tutorial" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-tutorial">&times;</span>
+      <h2>📚 Tutorial Interactivo</h2>
+      <div id="tutorial-contenido">
+        <div class="tutorial-paso" id="paso-1">
+          <h3>Paso 1: Conoce los Colores</h3>
+          <div class="tutorial-colores">
+            <div class="tutorial-color derecha">
+              <div class="color-muestra rojo"></div>
+              <p><strong>ROJO = DERECHA</strong></p>
+            </div>
+            <div class="tutorial-color izquierda">
+              <div class="color-muestra azul"></div>
+              <p><strong>AZUL = IZQUIERDA</strong></p>
+            </div>
+          </div>
+          <button class="btn-siguiente" onclick="siguientePaso()">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="orientacion-game.js"></script>
+</body>
+</html>
